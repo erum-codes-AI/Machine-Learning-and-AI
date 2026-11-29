@@ -4,6 +4,8 @@ import streamlit as st
 from PIL import Image
 from streamlit_drawable_canvas import st_canvas
 from tensorflow import keras
+from pathlib import Path
+
 
 st.set_page_config(
     page_title="Digit Recognizer | Erum",
@@ -197,7 +199,9 @@ def load_model():
     ])
 
     # Load the trained weights
-    model.load_weights("mnist_cnn.weights.h5")
+   # Find the weights file in the same folder as app.py
+    model_path = Path(__file__).parent / "mnist_cnn.weights.h5"
+    model.load_weights(str(model_path))
 
     return model
 
